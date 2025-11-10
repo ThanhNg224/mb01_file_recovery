@@ -2,13 +2,13 @@ package com.meta.brain.file.recovery.data.repository
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import androidx.core.content.edit
 import com.meta.brain.file.recovery.data.model.DateFormat
 import com.meta.brain.file.recovery.data.model.Language
 import com.meta.brain.file.recovery.data.model.Theme
-import com.meta.brain.module.data.DataManager
-import com.meta.brain.module.utils.Utility
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -25,6 +25,7 @@ class SettingsRepository @Inject constructor(
         private const val KEY_THEME = "theme"
         private const val KEY_DATE_FORMAT = "date_format"
         private const val KEY_REMINDER = "reminder_enabled"
+        private const val KEY_LANGUAGE = "language"
     }
 
     private val prefs: SharedPreferences =
@@ -49,7 +50,7 @@ class SettingsRepository @Inject constructor(
      * Get current language setting
      */
     fun getCurrentLanguage(): Language {
-        val languageCode = DataManager.user.language
+        val languageCode = prefs.getString(KEY_LANGUAGE, "en") ?: "en"
         return Language.getLanguageByCode(languageCode)
     }
 
@@ -57,9 +58,19 @@ class SettingsRepository @Inject constructor(
      * Save language setting
      */
     fun saveLanguage(language: Language) {
-        DataManager.user.language = language.code
-        DataManager.saveData(context)
-        Utility.setLocale(context)
+        prefs.edit { putString(KEY_LANGUAGE, language.code) }
+        setLocale(language.code)
+    }
+
+    /**
+     * Set app locale
+     */
+    private fun setLocale(languageCode: String) {
+        val locale = Locale(languageCode)
+        Locale.setDefault(locale)
+        val config = Configuration(context.resources.configuration)
+        config.setLocale(locale)
+        context.createConfigurationContext(config)
     }
 
     /**

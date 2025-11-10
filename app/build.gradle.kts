@@ -86,7 +86,6 @@ dependencies {
     // Material Components dependency
     implementation(libs.material)
 
-    implementation(libs.metabrain)
     implementation(libs.sdp.android)
     implementation(libs.ssp.android)
     implementation(libs.androidx.constraintlayout)

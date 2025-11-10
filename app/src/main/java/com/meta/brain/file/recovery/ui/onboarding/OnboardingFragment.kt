@@ -13,8 +13,6 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.meta.brain.file.recovery.R
 import com.meta.brain.file.recovery.databinding.FragmentOnboardingBinding
-import com.meta.brain.module.ads.AdEvent
-import com.meta.brain.module.ads.AdsController
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -124,13 +122,9 @@ class OnboardingFragment : Fragment() {
     }
 
     private fun showInterstitialAd() {
-        requireActivity().let { activity ->
-            AdsController.showInter(activity, object : AdEvent() {
-                override fun onComplete() {
-                    viewModel.onAdCompleted()
-                }
-            })
-        }
+        // MetaBrain AdsController is no longer available
+        // Directly complete the action without showing ads
+        viewModel.onAdCompleted()
     }
 
     private fun navigateToHome() {

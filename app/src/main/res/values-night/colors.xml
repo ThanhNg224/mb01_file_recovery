@@ -9,5 +9,8 @@
     <color name="tile_orange">#FFB74D</color>
     <color name="tile_yellow">#FFF176</color>
     <color name="home_divider">#424242</color>
+    <color name="black">#FFFFFF</color>
+    <color name="blue">#90CAF9</color>
+    <color name="greenTick">#81C784</color>
 </resources>
 

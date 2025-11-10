@@ -1,21 +1,29 @@
 package com.meta.brain.file.recovery
 
+import android.app.Application
+import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import com.meta.brain.module.base.MetaBrainApp
-import com.meta.brain.module.data.DataManager
+import androidx.lifecycle.ProcessLifecycleOwner
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
-class App : MetaBrainApp() {
+class App : Application(), DefaultLifecycleObserver {
 
     override fun onCreate() {
-        super.onCreate()
-    }
+        super<Application>.onCreate()
 
+        // Register lifecycle observer to handle app-level lifecycle events
+        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+    }
 
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
-        // Keep DataManager initialization for MetaBrain module
-        DataManager.setStartActivity(MainActivity::class.java)
+        // App moved to foreground
+        // Previous MetaBrain DataManager.setStartActivity call removed
+    }
+
+    override fun onStop(owner: LifecycleOwner) {
+        super.onStop(owner)
+        // App moved to background
     }
 }

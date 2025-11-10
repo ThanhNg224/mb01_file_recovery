@@ -7,31 +7,30 @@ glide = "5.0.5"
 gson = "2.13.2"
 hiltAndroid = "2.57.2"
 hiltCompiler = "2.57.2"
-kotlin = "2.2.20"
+kotlin = "2.2.21"
 coreKtx = "1.17.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.9.4"
 activityCompose = "1.11.0"
-composeBom = "2025.10.00"
+composeBom = "2025.11.00"
 # MVVM Architecture dependencies
 lifecycle = "2.9.4"
 datastore = "1.1.7"
 coroutines = "1.10.2"
 # Navigation dependencies
-lottie = "6.6.10"
+lottie = "6.7.1"
 material = "1.13.0"
-metabrain = "1.0.4"
-navigation = "2.9.5"
-navigationFragmentKtx = "2.9.5"
-navigationUiKtx = "2.9.5"
+navigation = "2.9.6"
+navigationFragmentKtx = "2.9.6"
+navigationUiKtx = "2.9.6"
 gridlayout = "1.1.0"
 playServicesAds = "24.7.0"
 recyclerview = "1.4.0"
 sdpAndroid = "1.1.1"
 sspAndroid = "1.1.1"
-userMessagingPlatform = "3.2.0"
+userMessagingPlatform = "4.0.0"
 # Preview dependencies
 viewpager2 = "1.1.0"
 photoview = "2.3.0"
@@ -77,7 +76,6 @@ androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navi
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
 lottie = { module = "com.airbnb.android:lottie", version.ref = "lottie" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
-metabrain = { module = "com.github.quanvh:metabrain", version.ref = "metabrain" }
 navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
 navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigationUiKtx" }
 androidx-gridlayout = { group = "androidx.gridlayout", name = "gridlayout", version.ref = "gridlayout" }

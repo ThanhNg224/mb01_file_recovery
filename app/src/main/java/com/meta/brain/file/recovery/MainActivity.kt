@@ -1,6 +1,5 @@
 package com.meta.brain.file.recovery
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -9,7 +8,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
-import com.meta.brain.module.loading.LoadingActivity
 import com.meta.brain.file.recovery.data.repository.MetricsRepository
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
@@ -19,34 +17,12 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
-    companion object {
-
-        private var hasShownLoading = false
-    }
-
     @Inject
     lateinit var metricsRepository: MetricsRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Gọi LoadingActivity của module 1 lần khi app mở
-        if (!hasShownLoading && savedInstanceState == null) {
-            hasShownLoading = true
-            startActivity(
-                Intent(
-                    this,
-                    LoadingActivity::class.java
-                )
-
-                    .addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-
-                    .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            )
-            @Suppress("DEPRECATION")
-            overridePendingTransition(0, 0)
-
-        }
 
         setContentView(R.layout.activity_main)
 
