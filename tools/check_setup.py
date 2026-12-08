@@ -6,6 +6,17 @@ import re
 import sys
 
 
+def present_string(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def has_firebase_client_fields(info, item):
+    keys = item.get("api_key")
+    return present_string(info.get("mobilesdk_app_id")) and isinstance(keys, list) and any(
+        isinstance(key, dict) and present_string(key.get("current_key")) for key in keys
+    )
+
+
 def problems(root, environ, gradle_home):
     errors = []
     properties = {}
@@ -32,12 +43,29 @@ def problems(root, environ, gradle_home):
     try:
         config = json.loads((root / "app" / "google-services.json").read_text(encoding="utf-8"))
         clients = config["client"]
-        if not isinstance(clients, list):
-            raise ValueError("client must be a list")
-        packages = {item["client_info"]["android_client_info"]["package_name"]
-                    for item in clients if "android_client_info" in item["client_info"]}
-        if expected and expected[1] not in packages:
+        if not isinstance(clients, list) or any(not isinstance(item, dict) for item in clients):
+            raise ValueError("client must be a list of objects")
+        android_clients = []
+        for item in clients:
+            info = item["client_info"]
+            if not isinstance(info, dict):
+                raise ValueError("client_info must be an object")
+            if "android_client_info" not in info:
+                continue
+            android = info["android_client_info"]
+            if not isinstance(android, dict) or not present_string(android.get("package_name")):
+                raise ValueError("android_client_info must have a package name")
+            if expected and android["package_name"] == expected[1]:
+                android_clients.append((info, item))
+        if expected and not android_clients:
             errors.append("Firebase config does not contain the configured Android application ID.")
+        elif android_clients and not any(has_firebase_client_fields(info, item)
+                                         for info, item in android_clients):
+            errors.append("Firebase Android client is missing a mobile app ID or API key.")
+        elif android_clients:
+            project = config.get("project_info")
+            if not isinstance(project, dict) or not present_string(project.get("project_id")):
+                errors.append("Firebase config is missing a project ID.")
     except FileNotFoundError:
         errors.append("Provide authorized app/google-services.json (see README).")
     except (OSError, UnicodeError, ValueError, KeyError, TypeError):
